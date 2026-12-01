@@ -1,7 +1,8 @@
 // Erasmus+ KA122-SCH (short-term mobility project, school education) assessor rubric.
 //
 // Sources: Erasmus+ Programme Guide (award criteria + thresholds for KA122-SCH),
-// the EC 2026 KA122-SCH application form structure, and GSA's own KA122
+// the EC KA122-SCH application form for Call 2027 Round 1 (form template
+// KA122-SCH-341E30F7, deadline 18 Feb 2027 12:00 Brussels), and GSA's own KA122
 // Application Support Guide ("golden thread": NEED → OBJECTIVE → ACTIVITY →
 // MEASURE → LEGACY). This is the yardstick the model scores against — keep it
 // boring, explicit and in one place so Toni can argue with it line by line.
@@ -49,9 +50,14 @@ export const SECTIONS = [
   { key: "preparation_support", label: "Preparation before mobility; support and monitoring during mobility" },
   { key: "learning_outcomes", label: "Learning outcomes: defined, evaluated, recognised and shared" },
   { key: "quality_standards", label: "Erasmus quality standards, supporting organisations and school ownership of core tasks" },
-  { key: "evaluation", label: "Follow-up: evaluating whether objectives were achieved" },
+  // The 2027 form's Follow-up section opens with these two questions. They
+  // feed "Quality of follow-up actions" (30 marks) and were easy to leave
+  // blank, so they are scored as sections in their own right.
+  { key: "principles", label: "Follow-up: how the school will contribute to the four basic principles — inclusion & diversity, environmental sustainability, digital education, active participation in the Erasmus network" },
+  { key: "team", label: "Follow-up: the project team (roles, positions, expertise — not names) and who owns selection, preparation, support during mobility, learning programmes, recognition of outcomes, supervision and quality standards" },
+  { key: "evaluation", label: "Evaluation: how the school will judge whether each objective was achieved (in the 2027 form this lives in each objective's 'Measuring success' — there is no separate follow-up question)" },
   { key: "integration", label: "Follow-up: integrating results into the school's regular work" },
-  { key: "dissemination", label: "Follow-up: sharing results internally, externally and acknowledging EU funding" },
+  { key: "dissemination", label: "Follow-up: sharing results (i) within the organisation, (ii) with other organisations and the public, (iii) publicly acknowledging EU funding" },
 ] as const;
 
 // GSA's golden thread + the things assessors reliably penalise.
@@ -116,8 +122,13 @@ export type Assessment = {
 //
 // Version follows the Builder spec's §37 convention. "UK" marks where UK
 // National Agency overrides will go once the NA publishes; for now there are
-// none, so this is the EC 2026 Programme Guide as-is.
-export const RULESET_VERSION = "KA122_SCH_2026_UK_v1";
+// none, so this is the EC Programme Guide and the Call 2027 form as-is.
+//
+// 2027_v1 (1 Dec 2026): sections aligned to the Call 2027 Round 1 form —
+// added `principles` and `team`; `evaluation` now points at the per-objective
+// "Measuring success" fields; dissemination split into the form's three parts.
+// Criteria, weights and thresholds unchanged.
+export const RULESET_VERSION = "KA122_SCH_2027_UK_v1";
 
 export type RuleConsumer = "assessor" | "builder";
 
